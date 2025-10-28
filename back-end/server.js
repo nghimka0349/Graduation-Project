@@ -2,6 +2,7 @@ const express = require("express");
 const mongooes = require("mongoose");
 const cors = require("cors");
 require("dotenv").config();
+const authRoutes = require("./src/routes/auth.routes");
 
 const app = express();
 
@@ -16,36 +17,30 @@ mongooes
   })
   .then(() => {
     console.log("Connected to MongoDB Atlas");
-    console.log("Database Status: Connected");
   })
   .catch((err) => {
     console.log("MongoDB connection error:", err.message);
-    console.log("Kiểm tra lại MONGODB_URI trong file .env");
   });
 
+// Routes
+app.use("/api/auth", authRoutes);
+
+// Root endpoint
 app.get("/", (req, res) => {
   res.json({
-    message: "Welcome to Graduation Project Backend API!",
+    message: "Welcome to Student Skill Exchange Platform API!",
     status: "running",
     server: "Express.js",
     database: "MongoDB Atlas",
     endpoints: [
-      "GET /api",
-      "GET /api/test",
-      "POST /api/test",
-      "GET /api/health",
+      "POST /api/auth/register",
+      "POST /api/auth/login",
+      "GET /api/auth/me",
     ],
-  });
-});
-
-app.get("/api", (req, res) => {
-  res.json({
-    message: "Backend API is running!",
-    timestamp: new Date().toISOString(),
   });
 });
 
 const PORT = process.env.PORT || 5000;
 app.listen(PORT, () => {
-  console.log(`Server running on http://localhost:${PORT}`);
+  console.log(`🚀 Server running on http://localhost:${PORT}`);
 });
